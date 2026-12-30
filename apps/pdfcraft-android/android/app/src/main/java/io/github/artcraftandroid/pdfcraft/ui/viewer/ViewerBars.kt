@@ -95,6 +95,7 @@ fun ViewerTopBar(
     bookmarked: Boolean,
     onToggleBookmark: () -> Unit,
     onBookmarks: () -> Unit,
+    onContents: () -> Unit,
     /** A tool with its own title (Edit PDF): Done, the title and Undo only. */
     title: String? = null,
     /** What Undo and Redo would take back or bring back, for their menu. */
@@ -149,8 +150,10 @@ fun ViewerTopBar(
                 if (bookmarked) LucideIcons.BookmarkMinus else LucideIcons.BookmarkPlus,
                 stringResource(if (bookmarked) R.string.sheet_remove_bookmark else R.string.sheet_add_bookmark),
                 onToggleBookmark,
+                size = 42.dp,
             )
-            BarIcon(LucideIcons.Bookmark, stringResource(R.string.sheet_tab_bookmarks), onBookmarks)
+            BarIcon(LucideIcons.Bookmark, stringResource(R.string.sheet_tab_bookmarks), onBookmarks, size = 42.dp)
+            BarIcon(LucideIcons.ListTree, stringResource(R.string.sheet_tab_contents), onContents, size = 42.dp)
         }
         BarIcon(LucideIcons.Share2, stringResource(R.string.common_share), onShare)
         BarIcon(LucideIcons.EllipsisVertical, stringResource(R.string.common_more_options), onMore, selected = moreOpen)
