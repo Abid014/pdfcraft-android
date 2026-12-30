@@ -54,6 +54,9 @@ class ViewerController {
 
     var sheet by mutableStateOf(ViewerSheet.None)
 
+    /** The Bookmarks sheet was opened from the top bar: show the reader's own list, not Contents. */
+    var bookmarksFromBar by mutableStateOf(false)
+
     /** Draw's Eraser is chosen instead of the pen (#57). */
     var drawEraser by mutableStateOf(false)
 
